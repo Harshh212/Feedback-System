@@ -1,0 +1,196 @@
+<template>
+    <lightning-card title="Detailed Form Summary" icon-name="custom:custom63">
+        <div class="card-header-row">
+            <lightning-button
+                label="Close"
+                onclick={handleClose}
+                variant="neutral"
+                icon-name="utility:close"
+                class="close-btn">
+            </lightning-button>
+        </div>
+        <div class="slds-p-around_medium">
+            <div class="form-header-container">
+                <h2 class="form-title">{selectedFormTitle}</h2>
+                <h2 class="form-month">
+                    <span class="month-label">Applicable Month:</span>
+                    <span class="month-value">{formattedApplicableMonth}</span>
+                </h2>
+            </div>
+            <!-- Dashboard Summary -->
+            <div class="dashboard-summary slds-grid slds-gutters slds-m-bottom_large">
+                <div class="slds-col">
+                    <div class="summary-card">
+                        <div class="summary-label">Total Users</div>
+                        <div class="summary-value">{totalUsers}</div>
+                    </div>
+                </div>
+                <div class="slds-col">
+                    <div class="summary-card">
+                        <div class="summary-label">Users Given Feedback</div>
+                        <div class="summary-value">{usersGivenFeedback}</div>
+                    </div>
+                </div>
+                <div class="slds-col">
+                    <div class="summary-card">
+                        <div class="summary-label">Users with Manager Response</div>
+                        <div class="summary-value">{usersWithManagerResponse}</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Filter Section -->
+            <div class="search-bar-container">
+                <lightning-input
+                    type="search"
+                    label="Search by Employee Name"
+                    value={userSearchTerm}
+                    onchange={handleUserSearch}>
+                </lightning-input>
+                <div class="filter-container">
+                    <lightning-button
+                        label="Clear Filters"
+                        onclick={clearFilters}
+                        variant="neutral">
+                    </lightning-button>
+                </div>
+            </div>
+            <div class="modal-search-bar">
+                <lightning-combobox
+                    name="userStatus"
+                    label="User Status"
+                    value={selectedUserStatus}
+                    options={userStatusOptions}
+                    onchange={handleUserStatusChange}>
+                </lightning-combobox>
+                <lightning-combobox
+                    name="Region"
+                    label="Select Zone"
+                    value={selectedRegion}
+                    options={RegionOptions}
+                    onchange={handleRegionStatusChange}>
+                </lightning-combobox>
+                <lightning-combobox
+                    name="Cluster"
+                    label="Select Cluster"
+                    value={selectedCluster}
+                    options={ClusterOptions}
+                    onchange={handleClusterStatusChange}>
+                </lightning-combobox>
+                <lightning-combobox
+                    name="Branch"
+                    label="Select Branch"
+                    value={selectedBranch}
+                    options={BranchOptions}
+                    onchange={handleBranchStatusChange}>
+                </lightning-combobox>
+            </div>
+
+             <div class="section-divider"></div>
+            <div class="feedback-sections-container">
+                <div class="response-card">
+                <template if:true={filteredUserResponses}>
+                    <template for:each={filteredUserResponses} for:item="user">
+                        <div key={user.userId} class="response-card">
+                            <div class="user-info-row">
+                                <span class="user-badge">{user.userName}</span>
+                                <span class="user-meta">
+                                    <span class="meta-item"><strong>Region:</strong> {user.region}</span>
+                                    <span class="meta-item"><strong>Cluster:</strong> {user.cluster}</span>
+                                    <span class="meta-item"><strong>Branch:</strong> {user.branchName}</span>
+                                </span>
+                            </div>
+                            <div class="manager-toggle-row">
+                                <button
+                                    class="manager-toggle-btn"
+                                    data-userid={user.userId}
+                                    onclick={toggleUserResponse}
+                                    aria-expanded={user.isUserExpanded}
+                                    aria-controls={user.userSectionId}
+                                >
+                                    <svg class="arrow-icon" viewBox="0 0 24 24">
+                                        <path d="M7 10l5 5 5-5z"/>
+                                    </svg>
+                                    <span>
+                                        <template if:true={user.isUserExpanded}>
+                                            Hide User Response
+                                        </template>
+                                        <template if:false={user.isUserExpanded}>
+                                            View User Response
+                                        </template>
+                                    </span>
+                                </button>
+                            </div>
+                            <template if:true={user.isUserExpanded}>
+                                <div id={user.userSectionId} class="qa-container">
+                                    <template for:each={user.responses} for:item="resp">
+                                        <div key={resp.question} class="qa-pair">
+                                            <div class="question">
+                                                <svg class="icon" viewBox="0 0 24 24">
+                                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+                                                </svg>
+                                                <span>{resp.question}</span>
+                                            </div>
+                                            <div class="answer">
+                                                <svg class="icon" viewBox="0 0 24 24">
+                                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                                </svg>
+                                                <span>{resp.answer}</span>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="manager-toggle-row">
+                                    <button
+                                        class="manager-toggle-btn"
+                                        data-userid={user.userId}
+                                        onclick={toggleManagerResponse}
+                                        aria-expanded={user.isManagerExpanded}
+                                        aria-controls={user.managerSectionId}
+                                    >
+                                        <svg class="arrow-icon" viewBox="0 0 24 24">
+                                            <path d="M7 10l5 5 5-5z"/>
+                                        </svg>
+                                        <span>
+                                            <template if:true={user.isManagerExpanded}>
+                                                Hide Manager Response
+                                            </template>
+                                            <template if:false={user.isManagerExpanded}>
+                                                View Manager Response
+                                            </template>
+                                        </span>
+                                    </button>
+                                </div>
+                                <template if:true={user.isManagerExpanded}>
+                                    <div id={user.managerSectionId} class="manager-feedback-container">
+                                        <template if:true={user.managerFeedback}>
+                                            <div class="manager-feedback-card">
+                                                <span class="manager-name-badge">
+                                                    <strong>Manager:</strong> {user.managerFeedback.createdBy}
+                                                </span>
+                                                <span class="manager-date">
+                                                    <strong>Date:</strong> {user.managerFeedback.date}
+                                                </span>
+                                                <div class="manager-feedback-text">
+                                                    <strong>Feedback:</strong> {user.managerFeedback.managerFeedback}
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template if:false={user.managerFeedback}>
+                                            <div class="no-manager-feedback">
+                                                Manager has not responded.
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+                <template if:true={error}>
+                    <p class="slds-text-color_error">{error}</p>
+                </template>
+            </div>
+        </div>
+        </div>
+    </lightning-card>
+</template>

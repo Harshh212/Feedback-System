@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="Executives Under Your Role" icon-name="standard:user">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+        </template>
+
+        <template if:true={executives}>
+            <template if:true={executives.length}>
+                <div class="exec-list">
+                    <template for:each={executives} for:item="exec">
+                        <div key={exec.Id} class="exec-row">
+                            <div class="exec-row-main">
+                                <div>
+                                    <p class="exec-name">{exec.Name}</p>
+                                    <p class="exec-email">{exec.Email}</p>
+                                    <p class="exec-role">Role: {exec.UserRole.Name}</p>
+                                </div>
+                                <div>
+                                    <lightning-button 
+                                        label={exec.buttonLabel}
+                                        variant="brand"
+                                        data-id={exec.Id}
+                                        onclick={handleExecutiveClick}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                            <template if:true={exec.isExpanded}>
+                                <div class="exec-expanded">
+                                    <hr class="exec-divider" />
+                                    <c-executive-feedback-viewer executive-id={exec.Id} ratingconfig={ratingConfigs}></c-executive-feedback-viewer>
+                                    <c-manager-feedback-form executive-id={exec.Id}></c-manager-feedback-form>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            <template if:false={executives.length}>
+                <p class="slds-p-around_medium">No executives found under your role.</p>
+            </template>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error slds-p-around_medium">{error}</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="Executive's Submitted Feedback" icon-name="utility:feedback">
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+        </template>
+
+        <template if:true={responses.length}>
+            <template for:each={responses} for:item="res">
+                <div key={res.Id} class="slds-box slds-m-around_small">
+                    <p class="slds-text-title_bold">Question:</p>
+                    <p>{res.Question_Lookup__r.Question_Text__c}</p>
+                    <div class="slds-m-top_small">
+                        <p><strong>Answer:</strong></p>
+                        <template if:true={res.ratingScale}>
+                            <span class="rating-answer">{res.Rating_Answer__c}/{res.ratingScale}</span>
+                        </template>
+                        <template if:false={res.ratingScale}>
+                            <span class="answer-text-container">{res.Rating_Answer__c}</span>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </template>
+        <template if:true={showNoFeedback}>
+            <p class="no-feedback-message">This user has not submitted feedback yet.</p>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error slds-p-around_medium">{error}</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,141 @@
+<template>
+    <lightning-card title="Feedback Form" icon-name="standard:feedback">
+        <div class="slds-p-around_medium">
+            <template if:true={showThankYouMessage}>
+                <div class="slds-text-align_center slds-text-color_success slds-text-heading_medium">
+            Thank you for submitting your feedback for this month.<br/>
+                </div>
+                <div class="slds-grid slds-gutters slds-m-bottom_medium">
+        <div class="slds-col">
+            <lightning-combobox
+                name="month"
+                label="Month"
+                value={selectedMonth}
+                options={monthOptions}
+                onchange={handleMonthChange}>
+            </lightning-combobox>
+        </div>
+        <div class="slds-col">
+            <lightning-combobox
+                name="year"
+                label="Year"
+                value={selectedYear}
+                options={yearOptions}
+                onchange={handleYearChange}>
+            </lightning-combobox>
+        </div>
+    </div>
+                <div class="button-row">
+                    <lightning-button
+                        label={toggleResponseLabel}
+                        variant="neutral"
+                        onclick={handleViewResponseClick}>
+                    </lightning-button>
+                    <lightning-button
+                        label={toggleManagerResponseLabel}
+                        variant="neutral"
+                        onclick={handleViewManagerFeedbackClick}>
+                    </lightning-button>
+                </div>
+                <template if:true={showManagerFeedbackView}>
+                    <div class="slds-box slds-m-top_medium">
+                        <template if:true={managerFeedbackText}>
+                            <p class="manager-feedback-message"><strong>Manager's Feedback:</strong> 
+                            <span class="manager-feedback-text">{managerFeedbackText}</span></p>
+                        </template>
+                        <template if:false={managerFeedbackText}>
+                            <p class="slds-text-color_error">Manager feedback will be available after the manager has provided their input.
+                        Please check back later.</p>
+                        </template>
+                    </div>
+                </template>
+                <template if:true={showResponseView}>
+                    <c-feedback-Submitted-View ratingconfigs={ratingConfigs} selected-month={selectedMonth}
+            selected-year={selectedYear}></c-feedback-Submitted-View>
+                </template>
+            </template>
+            <template if:false={showThankYouMessage}>
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                </div>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template if:true={hasQuestions}>
+                <template for:each={questions} for:item="question">
+    <div key={question.Id} class="slds-p-bottom_large">
+        <template if:true={question.isText}>
+            <div class="custom-rating-container">
+                <lightning-textarea
+                data-id={question.Id}
+                label={question.Question_Text__c}
+                placeholder="Type your answer here"
+                onchange={handleInputChange}
+                maxlength="250">
+            </lightning-textarea>
+            </div>
+        </template>
+        <template if:true={question.isPicklist}>
+            <div class="custom-rating-container">
+                <lightning-combobox
+                data-id={question.Id}
+                label={question.Question_Text__c}
+                placeholder="Select an option"
+                options={question.picklistOptions}
+                onchange={handleInputChange}>
+            </lightning-combobox>
+            </div>
+        </template>
+        <template if:true={question.isIconRating}>
+            <div class="custom-rating-container">
+                <label class="slds-form-element__label" for={question.Id}>{question.Question_Text__c}
+                    <br><span class="slds-text-color_weak slds-text-body_small">
+                        (Rating scale: 1 to {question.sliderScale})
+                    </span></label>
+                <div class="icon-rating">
+                    <template for:each={question.iconOptions} for:item="opt">
+                        <span
+                            key={opt.value}
+                            class={opt.cssClass}
+                            data-id={question.Id}
+                            data-value={opt.value}
+                            onclick={handleIconClick}>
+                            {opt.label}
+                            <span class="custom-tooltip">{opt.value}</span>
+                        </span>
+                    </template>
+                </div>
+            </div>
+        </template>
+        <template if:true={question.isSliderRating}>
+            <div class="custom-rating-container">
+                <label class="slds-form-element__label" for={question.Id}>{question.Question_Text__c}
+                    <br><span class="slds-text-color_weak slds-text-body_small">
+                        (Rating scale: 1 to {question.sliderScale})
+                    </span>
+                </label>
+                <lightning-slider
+                    min="1"
+                    max={question.sliderScale}
+                    step="1"
+                    label="Select Rating"
+                    value={question.sliderValue}
+                    data-id={question.Id}
+                    onchange={handleSliderChange}>
+                </lightning-slider>
+            </div>
+        </template>
+    </div>
+</template>
+                <lightning-button
+                    label="Submit Feedback"
+                    variant="brand"
+                    onclick={handleSubmit}>
+                </lightning-button>
+            </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

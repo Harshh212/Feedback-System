@@ -1,0 +1,105 @@
+:host {
+    display: block;
+    margin: 1rem auto;
+    max-width: 600px;
+}
+
+.slds-p-around_small {
+    background: #f9f9f9;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 4px 0 rgba(0,0,0,0.04);
+    padding: 1rem 1.5rem;
+    transition: box-shadow 0.2s;
+}
+
+.slds-p-around_small:hover {
+    box-shadow: 0 4px 16px 0 rgba(0,0,0,0.10);
+}
+
+strong {
+    color: #032d60;
+    font-weight: 600;
+}
+
+p {
+    margin: 0.25rem 0 0.5rem 0;
+    font-size: 1rem;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e5ee;
+    margin: 0.5rem 0 0 0;
+}
+
+.response-list-container {
+    min-height: 200px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.slds-dropdown {
+    z-index: 1050 !important;
+}
+
+.slds-text-color_error {
+    color: #ea001e;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+.no-responses-message {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7c93;
+    font-size: 1.08rem;
+    font-style: italic;
+    background: #f6f8fa;
+    border-radius: 0.5rem;
+    min-height: 120px;
+    margin: 0.5rem 0;
+    text-align: center;
+    box-shadow: 0 1px 4px 0 rgba(0,0,0,0.03);
+}
+
+/* Common text handling classes - add to each component's CSS */
+.answer-text {
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    display: inline-block;
+}
+
+.answer-text-ellipsis {
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    display: block;
+    white-space: pre-wrap; /* Preserves line breaks and wraps text */
+    overflow-y: auto; /* Adds scroll if content is too tall */
+    max-height: 150px; /* Optional: limit height and add scroll */
+    padding: 0.25rem;
+    background: #f8f9fa;
+    border-radius: 0.25rem;
+    border: 1px solid #e9ecef;
+}
+
+.answer-text-expandable {
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    max-height: 80px;
+    overflow-y: auto;
+    display: block;
+    padding: 0.25rem;
+    background: #f8f9fa;
+    border-radius: 0.25rem;
+    border: 1px solid #e9ecef;
+}

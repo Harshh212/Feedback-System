@@ -1,0 +1,44 @@
+<template>
+    <lightning-card title="User Feedback by Region" icon-name="custom:custom63">
+        <div class="slds-p-around_medium">
+            <lightning-combobox
+                name="region"
+                label="Select Region"
+                value={region}
+                options={regionOptions}
+                onchange={handleRegionChange}>
+            </lightning-combobox>
+
+            <template if:true={responses.length}>
+                <div class="datatable-container">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-top_medium">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Question</th>
+                                <th>Answer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={responses} for:item="resp">
+                                <tr key={resp.Id}>
+                                    <td>{resp.Responder__r.Name}</td>
+                                    <td>{resp.Question_Lookup__r.Question_Text__c}</td>
+                                    <td>{resp.Rating_Answer__c}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template if:false={responses.length}>
+                <div class="no-feedback-message">
+                    No feedback responses found for the selected region.
+                </div>
+            </template>
+            <template if:true={error}>
+                <div class="slds-text-color_error">{error}</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

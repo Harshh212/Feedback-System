@@ -1,0 +1,83 @@
+/* Card padding and background */
+:host {
+    display: block;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+/* Success message */
+.slds-text-color_success {
+    font-weight: bold;
+    color: #04844b;
+}
+
+/* Error message */
+.slds-text-color_error {
+    font-weight: bold;
+    color: #ba0517;
+}
+
+/* Feedback box */
+.slds-box {
+    background: #f4f6f9;
+    border-radius: 6px;
+    border: 1px solid #e0e5ee;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+/* Button spacing */
+.slds-m-around_medium {
+    margin: 1rem 0;
+}
+
+.no-feedback-message {
+    color: #8a99b3;
+    background: #f4f6fb;
+    border: 1px dashed #c7d0dd;
+    border-radius: 0.5rem;
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    text-align: center;
+    font-size: 1.08rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+
+/* Spinner centering */
+lightning-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* managerFeedbackForm.css */
+.custom-textarea-container {
+    background: #fafdff;
+    border: 1.5px solid #c7d0dd;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.submitted-feedback-text {
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    display: inline-block;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    max-height: 150px;
+    padding: 0.25rem;
+    background: #f8f9fa;
+    border-radius: 0.25rem;
+    border: 1px solid #e9ecef;
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+    .slds-box {
+        padding: 0.5rem;
+    }
+}

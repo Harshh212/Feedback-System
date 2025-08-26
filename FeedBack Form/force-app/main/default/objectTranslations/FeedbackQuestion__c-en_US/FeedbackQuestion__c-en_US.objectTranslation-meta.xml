@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>FeedbackQuestion</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>FeedbackQuestions</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Picklist Options must be filled when Input Type is Picklist. --></errorMessage>
+        <name>Require_Picklist_Options_When_Type_Is_Pi</name>
+    </validationRules>
+</CustomObjectTranslation>

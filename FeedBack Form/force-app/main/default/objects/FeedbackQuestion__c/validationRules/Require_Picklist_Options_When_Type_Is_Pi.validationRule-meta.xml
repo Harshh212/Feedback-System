@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Picklist_Options_When_Type_Is_Pi</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Input_Type__c, &apos;Picklist&apos;),
+    ISBLANK(Picklist_Values__c)
+)</errorConditionFormula>
+    <errorDisplayField>Picklist_Values__c</errorDisplayField>
+    <errorMessage>Picklist Options must be filled when Input Type is Picklist.</errorMessage>
+</ValidationRule>

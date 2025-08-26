@@ -1,0 +1,212 @@
+<template>
+    <lightning-card title="All Feedback Forms" icon-name="custom:custom63">
+        <div class="slds-p-around_medium">
+            <!-- Filter Section -->
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col">
+                    <lightning-combobox
+                        name="department"
+                        label="Filter by Department"
+                        value={selectedDepartment}
+                        options={departmentOptions}
+                        onchange={handleDepartmentChange}>
+                    </lightning-combobox>
+                </div>
+                    <div class="slds-col">
+                    <lightning-combobox
+                        name="month"
+                        label="Filter by Month"
+                        value={selectedMonth}
+                        options={monthOptions}
+                        onchange={handleMonthChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col">
+                    <lightning-combobox
+                        name="year"
+                        label="Filter by Year"
+                        value={selectedYear}
+                        options={yearOptions}
+                        onchange={handleYearChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-align-bottom">
+                    <lightning-button
+                        label="Clear Filters"
+                        onclick={clearFilters}
+                        variant="neutral">
+                    </lightning-button>
+                </div>
+            </div>
+            <!-- Table -->
+            <template if:true={forms.length}>
+                <div class="datatable-container">
+                     <lightning-datatable
+                    key-field="Id"
+                    data={forms}
+                    columns={columns}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column>
+                </lightning-datatable>
+                </div>
+                <template if:true={showModal}>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <div class="dashboard-summary slds-grid slds-gutters slds-m-bottom_large">
+                <div class="slds-col">
+                    <div class="summary-card">
+                        <div class="summary-label">Total Users</div>
+                        <div class="summary-value">{totalUsers}</div>
+                    </div>
+                </div>
+                <div class="slds-col">
+                    <div class="summary-card">
+                        <div class="summary-label">Users Given Feedback</div>
+                        <div class="summary-value">{usersGivenFeedback}</div>
+                    </div>
+                </div>
+                <div class="slds-col">
+                    <div class="summary-card">
+                        <div class="summary-label">Users with Manager Response</div>
+                        <div class="summary-value">{usersWithManagerResponse}</div>
+                    </div>
+                </div>
+            </div>
+                <h4 class="slds-modal__title">Feedback Responses</h4>
+                     <div class="button-row">
+                        <lightning-button
+                        label={userResponseButtonLabel}
+                        onclick={toggleUserResponses}
+                        variant="neutral"
+                        icon-name={toggleIconName}
+                        class="slds-m-right_small">
+                    </lightning-button>
+                    <lightning-button
+                        label={managerResponseButtonLabel}
+                        onclick={toggleManagerResponses}
+                        icon-name={toggleIconNameManager}
+                        variant="neutral">
+                    </lightning-button>
+                     </div>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <div class="search-bar-container">
+                    <lightning-input
+                        type="search"
+                        label="Search by Employee Name"
+                        value={userSearchTerm}
+                        onchange={handleUserSearch}>
+                    </lightning-input>
+                </div>
+                 <div class="modal-search-bar">
+                        <lightning-combobox
+                            name="userStatus"
+                            label="User Status"
+                            value={selectedUserStatus}
+                            options={userStatusOptions}
+                            onchange={handleUserStatusChange}>
+                        </lightning-combobox>
+                        <lightning-combobox
+                            name="Region"
+                            label="Select Zone"
+                            value={selectedRegion}
+                            options={RegionOptions}
+                            onchange={handleRegionStatusChange}>
+                        </lightning-combobox>
+                        <lightning-combobox
+                            name="Cluster"
+                            label="Select Cluster"
+                            value={selectedCluster}
+                            options={ClusterOptions}
+                            onchange={handleClusterStatusChange}>
+                        </lightning-combobox>
+                        <lightning-combobox
+                            name="Branch"
+                            label="Select Branch"
+                            value={selectedBranch}
+                            options={BranchOptions}
+                            onchange={handleBranchStatusChange}>
+                        </lightning-combobox>
+                    </div>
+                    <!-- <div class="slds-col">
+                        
+                    </div> -->
+
+                <!-- Manager Feedback Section -->
+               <template if:true={showManagerResponses}>
+                    <h3>Manager Feedback</h3>
+                    <template for:each={filteredManagerResponses} for:item="mgr">
+                        <div key={mgr.Id} class="slds-box slds-m-bottom_small">
+                            <span class="manager-name-badge"><strong>Manager:</strong>{mgr.createdBy}</span>
+                            <p><strong>User:</strong> {mgr.userName}</p>
+                            <p><strong>Date:</strong> {mgr.date}</p>
+                             <p><strong>Region:</strong> {mgr.region}</p>
+                            <p><strong>Branch:</strong> {mgr.branchName}</p>
+                            <p><strong>Cluster:</strong> {mgr.cluster}</p>
+                            <p><strong>Feedback:</strong> {mgr.managerFeedback}</p>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- Grouped User Feedback Section -->
+                <template if:true={showUserResponses}>
+                    <h3>User Feedback</h3>
+                        <!-- Filtered Responses -->
+                    <template for:each={filteredUserResponses} for:item="user">
+    <div key={user.userId} class="response-card">
+        <span class="user-badge">{user.userName}</span>
+        <span class="status-badge status-{user.managerStatus}">
+            <!-- Show status text -->
+            <template if:true={user.managerStatus}>
+                {user.managerStatus}
+            </template>
+            <template if:false={user.managerStatus}>
+                No Manager Feedback
+            </template>
+        </span>
+        <div class="qa-container">
+            <template for:each={user.responses} for:item="resp">
+                <div key={resp.question} class="qa-pair">
+                    <div class="question">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+                        </svg>
+                        <span>{resp.question}</span>
+                    </div>
+                    <div class="answer">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                        </svg>
+                        <span>{resp.answer}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>
+            </template>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button label="Close" onclick={closeModal}></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+            </template>
+            <template if:false={forms.length}>
+                <div class="datatable-container">
+                    <div class="no-feedback-message">
+                    No feedback forms found for the selected filters.
+                </div>
+                </div>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

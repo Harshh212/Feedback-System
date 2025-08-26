@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="Manager Feedback" icon-name="utility:feedback">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+        </template>
+
+<template if:true={alreadySubmitted}>
+    <div class="slds-p-around_medium slds-text-color_success">
+            <div class="slds-box slds-theme_default slds-m-top_small">
+                <p><strong>Your Submitted Feedback:</strong></p>
+                <p><span class="submitted-feedback-text">{submittedFeedbackText}</span></p>
+            </div>
+    </div>
+</template>
+<template if:false={alreadySubmitted}>
+    <template if:true={canSubmit}>
+        <div class="custom-textarea-container"><lightning-textarea label="Feedback about the employee?"
+                            value={feedbackText}
+                            onchange={handleInputChange}
+                            class="slds-m-around_medium">
+        </lightning-textarea></div>
+        <div class="slds-m-around_medium">
+            <lightning-button variant="brand" label="Submit Feedback" onclick={handleSubmit}></lightning-button>
+        </div>
+    </template>
+    <template if:false={canSubmit}>
+            <div class="no-feedback-message">
+                The executive must submit their feedback before you can provide manager feedback.
+            </div>
+        </template>
+</template>
+        <template if:true={error}>
+            <p class="slds-text-color_error slds-p-around_medium">{error}</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,81 @@
+<template>
+    <lightning-card title="Add Questions" icon-name="standard:question_feed">
+        <div class="slds-p-around_medium">
+            <template for:each={questionList} for:item="q">
+                <div class="slds-box slds-m-bottom_small" key={q.id}> 
+
+                    <lightning-input
+                        label="Question Text"
+                        value={q.questionText}
+                        data-id={q.id}
+                        name="questionText"
+                        onchange={handleChange}>
+                    </lightning-input>
+
+                    <lightning-combobox
+                        label="Input Type"
+                        value={q.inputType}
+                        data-id={q.id}
+                        name="inputType"
+                        options={inputTypeOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+
+                    <template if:true={q.showPicklist}>
+                        <lightning-input
+                            label="Picklist Values (comma separated)"
+                            value={q.picklistValues}
+                            data-id={q.id}
+                            name="picklistValues"
+                            onchange={handleChange}>
+                        </lightning-input>
+                    </template>
+
+                    <template if:true={q.showRatingType}>
+                        <lightning-combobox
+                            label="Rating Type"
+                            value={q.ratingType}
+                            data-id={q.id}
+                            name="ratingType"
+                            options={ratingTypeOptions}
+                            onchange={handleChange}>
+                        </lightning-combobox>
+
+                        <template if:true={q.iconSet}>
+                            <template if:true={q.iconSet.length}>
+                                <div class="slds-m-top_small slds-m-bottom_small">
+                                    <span class="emoji-preview-label">Preview:</span>
+                                    <span class="emoji-preview">
+                                        <template for:each={q.iconSet} for:item="icon">
+                                            <span key={icon} class="emoji-item">{icon}</span>
+                                        </template>
+                                    </span>
+                                </div>
+                            </template>
+                        </template>
+                        <template if:true={q.scale}>
+                                <div class="scale-preview">
+                                    Scale: 1 to {q.scale}
+                                </div>
+                            </template>
+                    </template>
+                     <div>
+                        <lightning-button
+                        label="Remove"
+                        variant="destructive"
+                        data-id={q.id}
+                        class="slds-m-top_small"
+                        onclick={removeQuestion}>
+                    </lightning-button>
+                     </div>
+                    
+                </div>
+            </template>
+
+            <div class="slds-m-top_medium">
+                <lightning-button label="Add Question" onclick={addQuestion} class="slds-m-right_small"></lightning-button>
+                <lightning-button label="Submit Questions" variant="brand" onclick={submitQuestions}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

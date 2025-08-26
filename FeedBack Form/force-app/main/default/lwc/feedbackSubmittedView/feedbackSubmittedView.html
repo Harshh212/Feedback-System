@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Your Submitted Feedback" icon-name="utility:connected_apps">
+        <div class="slds-p-around_medium">
+            <div class="response-list-container">
+            <template if:true={hasResponses}>
+                <lightning-card >
+                <template for:each={responses} for:item="resp">
+                    <div key={resp.Id} class="slds-p-around_small">
+                        <p>
+                            <strong>Question:</strong> {resp.Question_Lookup__r.Question_Text__c}
+                        </p>
+                       <p>
+                            <strong>Your Answer: </strong>
+                            <span if:true={resp.ratingScale}>&nbsp;({resp.Rating_Answer__c}/{resp.ratingScale})</span>
+                            <span if:false={resp.ratingScale} class="answer-text-ellipsis">&nbsp;{resp.Rating_Answer__c}</span>
+                            <span if:true={resp.labelForValue}>({resp.labelForValue})</span>
+                        </p>
+                        <hr />
+                    </div>
+                </template>
+            </lightning-card>
+            </template>
+           <template if:false={hasResponses}>
+                <div class="no-responses-message">
+                    No feedback responses found for this period.
+                </div>
+            </template>
+            <template if:true={error}>
+                <!-- <p class="slds-text-color_error">Error: {error.body ? error.body.message : error.message}</p> -->
+                 error
+            </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

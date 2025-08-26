@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Feedback Form Template" icon-name="custom:custom63">
+        <div class="slds-p-around_medium parent-form">
+            <!-- Only this div gets the freezeClass -->
+            <div class={freezeClass}>
+                <lightning-input label="Title" value={title} onchange={handleTitleChange}></lightning-input>
+                <lightning-combobox
+                    label="Department"
+                    value={department}
+                    options={departmentOptions}
+                    onchange={handleDepartmentChange}>
+                </lightning-combobox>
+                <lightning-input type="month" label="Month" value={monthYearValue} onchange={handleDateChange}></lightning-input>
+                <template if:true={showCheckbox}><lightning-input type="checkbox" label="Active" checked={isActive} onchange={handleActiveChange}></lightning-input></template>
+                <div class="slds-m-top_medium">
+                    <lightning-button label="Create Form" variant="brand" onclick={handleSubmit}></lightning-button>
+                </div>
+
+                <template if:true={successMessage}>
+                    <p class="slds-text-color_success slds-m-top_medium">{successMessage}</p>
+                </template>
+
+                <template if:true={error}>
+                    <p class="slds-text-color_error slds-m-top_medium">{error}</p>
+                </template>
+            </div>
+            
+            <!-- Child component is outside the freezeClass div and remains interactive -->
+            <template if:true={formId}>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <c-feedback-question-adder feedback-form-id={formId} ratingconfigs={ratingConfigs} onquestionsubmitted={handleQuestionsSubmitted}></c-feedback-question-adder>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
